@@ -4272,9 +4272,9 @@ function TripCompanion() {
 }
 /* ═══ SON v2 : sound design synthétisé (cordes pincées, flûte, taiko, bruits de transport) ═══ */
 const SND = (function () {
-  let ctx = null, master, sfxG, musG, vMus, vSfx, noiseB = null, mode = 1, timer = null, nextT = 0, bar = 0, pad = null, cur = null;
+  let ctx = null, master, sfxG, musG, vMus, vSfx, noiseB = null, mode = 2, timer = null, nextT = 0, bar = 0, pad = null, cur = null;
   const kb = {};
-  try { const v = localStorage.getItem("snd-mode"); if (v !== null) mode = +v; } catch (e) {}
+  try { const v = localStorage.getItem("snd-mode2"); if (v !== null) mode = +v; } catch (e) {}
   // modes : 0 muet · 1 effets · 2 effets + musique
   const HIRA = [0, 2, 3, 7, 8], ROOT = 62; // gamme hirajoshi en ré
   const mf = n => 440 * Math.pow(2, (n - 69) / 12);
@@ -4462,7 +4462,7 @@ const SND = (function () {
     state: function () { return ctx ? ctx.state : "none"; },
     fx: function (name) { if (mode < 1) return; init(); if (!ctx || !FX[name]) return; if (ctx.state === "suspended") ctx.resume(); try { FX[name](ctx.currentTime + 0.02); } catch (e) { console.log("snd", e); } },
     leg: function (m) { this.fx(m === "plane" ? "plane" : m === "train" ? "train" : "day"); },
-    cycle: function () { mode = (mode + 1) % 3; try { localStorage.setItem("snd-mode", mode); } catch (e) {} init(); applyMode(); if (mode >= 1) FX.ok(ctx.currentTime + 0.02); return mode; },
+    cycle: function () { mode = (mode + 1) % 3; try { localStorage.setItem("snd-mode2", mode); } catch (e) {} init(); applyMode(); if (mode >= 1) FX.ok(ctx.currentTime + 0.02); return mode; },
     wake: function () { if (mode >= 1) { init(); applyMode(); } }
   };
 })();
